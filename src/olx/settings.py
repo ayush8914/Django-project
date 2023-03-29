@@ -25,7 +25,7 @@ SECRET_KEY = '*1=y%k64%iv&k090qr_5j=^+s2=!h^lze-^&4iio+^t5t28_vo'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['.vercel.app','.now.sh']
 
 
 # Application definition
@@ -149,3 +149,6 @@ EMAIL_FILE_PATH = os.path.join(BASE_DIR,"sent_emails")
 
 RAZORPAY_API_KEY='rzp_test_jEnKXexXhhgaWf'
 RAZORPAY_API_SECRET_KEY='WVMxmDQFy1vsUhk74j2TYq7A'
+
+
+
