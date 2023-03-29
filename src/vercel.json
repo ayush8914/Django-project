@@ -1,24 +1,25 @@
 {
-
+    "version": 2,
     "builds": [{
-            "src": "manage.py",
+            "src": "olx/wsgi.py",
             "use": "@vercel/python",
-            "config": {
-                "maxLambdaSize": "51mb",
-                "runtime": "Python 3.11.1"
-            }
+            "config": { "maxLambdaSize": "15mb", "runtime": "python3.9" }
         },
         {
             "src": "build_files.sh",
             "use": "@vercel/static-build",
             "config": {
-                "distDir": "staticfiles_build"
+                "distDir": "static"
             }
         }
     ],
-    "routes": [
-        { "src": "^/static/(.*)", "dest": "/static/$1" },
-        { "src": "^/media/(.*)", "dest": "/media/$1" },
-        { "src": "/(.*)", "dest": "olx/manage.py" }
+    "routes": [{
+            "src": "/static/(.*)",
+            "dest": "/static/$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "olx/wsgi.py"
+        }
     ]
 }
