@@ -89,20 +89,20 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/2.2/ref/settings/#auth-password-validators
 
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
+# AUTH_PASSWORD_VALIDATORS = [
+#     {
+#         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+#     },
+#     {
+#         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+#     },
+#     {
+#         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+#     },
+#     {
+#         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+#     },
+# ]
 
 
 # Internationalization
@@ -133,7 +133,7 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT =  os.path.join(BASE_DIR, "media",)
 
 LOGIN_REDIRECT_URL="/products"
-LOGOUT_REDIRECT_URL = "/accounts"
+LOGOUT_REDIRECT_URL = "/"
 
 
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
@@ -145,3 +145,7 @@ EMAIL_FILE_PATH = os.path.join(BASE_DIR,"sent_emails")
 # EMAIL_USE_TLS = True
 # EMAIL_HOST_USER = os.environ.get('User_Email')
 # EMAIL_HOST_PASSWORD = os.environ.get('User_Password')
+
+
+RAZORPAY_API_KEY='rzp_test_jEnKXexXhhgaWf'
+RAZORPAY_API_SECRET_KEY='WVMxmDQFy1vsUhk74j2TYq7A'

@@ -20,13 +20,13 @@
 									<input type="submit" class="btn btn-primary" value="Changed paassword">
 								{% endbuttons %}
 							</form>
-                            <form  method="post" class="form" action="/password_reset/">
+                            {% comment %} <form  method="post" class="form" action="/password_reset/">
 								{% csrf_token %}
 								{% comment %} {% bootstrap_form form %} {% endcomment %}
-								{% buttons %}
+								{% comment %} {% buttons %}
 									<input type="submit" class="btn btn-primary" value="forget paassword">
-								{% endbuttons %}
-							</form>
+								{% endbuttons %}  {% endcomment %}
+							{% comment %} </form> {% endcomment %}
                             <form  method="post" class="form" action="/logout/">
 								{% csrf_token %}
 								{% comment %} {% bootstrap_form form %} {% endcomment %}

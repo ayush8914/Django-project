@@ -4,6 +4,7 @@ from django.core.paginator import Paginator
 from django.db.models import Count
 from django.template import RequestContext
 from django.db.models import Q
+import razorpay
 from .forms import ProductForm,ProductImagesForm
 
 # Create your views here.
@@ -41,17 +42,19 @@ def productlist(request , category_slug=None):
 
 
 
-
+from django.conf import settings
 def productdetail(request,product_slug):
     print(product_slug)
     productdetail = Product.objects.get(slug=product_slug)  
     productimages = ProductImages.objects.filter(product=productdetail)
-    
+    # price = productdetail.price
+    # productdetail.price = productdetail.price*100
     # print(productlist)
-
-    
+    client = razorpay.Client(auth = (settings.RAZORPAY_API_KEY,settings.RAZORPAY_API_SECRET_KEY))
+    payment = client.order.create({'amount': 10000, 'currency':'INR','payment_capture':1})
+    print(payment)
     template = 'Product/product_detail.html'  
-    context ={'product_details' : productdetail,'product_images' : productimages} 
+    context ={'product_details' : productdetail,'product_images' : productimages , 'payment':payment} 
     return render(request,template,context) 
 
 
@@ -75,3 +78,5 @@ def addimages(request):
         # return render(request,'Product/product_list.html')
     context['form']= form
     return render(request, template, context)
+
+

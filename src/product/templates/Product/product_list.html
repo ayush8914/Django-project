@@ -62,8 +62,8 @@
 					<div class="search-hotel">
 					<h3 class="sear-head">Name contains</h3>
 					<form method="GET" action="{% url 'products:product_list' %}">
-						<input type="text" value="Product name..." name="q" required="">
-						<input type="submit" value=" ">
+						<input type="text" value="" name="q" required="" id="search">
+						<input type="submit" value=" " id="sbotton">
 					</form>
 				</div>
 				
@@ -76,22 +76,12 @@
 						<div role="tabpanel" class="tab-pane fade in active" id="home" aria-labelledby="home-tab">
 						   <div>
 												<div id="container">
-								
-								<div class="sort">
-								   <div class="sort-by">
-										<label>Sort By : </label>
-										<select>
-														<option value="">Most recent</option>
-														<option value="">Price: Rs Low to High</option>
-														<option value="">Price: Rs High to Low</option>
-										</select>
-									   </div>
-									 </div>
+								 
 								<div class="clearfix"></div>
 							<ul class="list">
 								{% for product in product_list %}
 
-								<a href="{% url 'products:product_detail' product.slug %}">
+								<a href="{% url 'products:product_detail' product.slug %}" id ="prolink">
 									<li>
 									<img src={{product.image.url}} title="" alt=""/>
 									<section class="list-left">

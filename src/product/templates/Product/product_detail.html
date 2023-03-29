@@ -7,7 +7,7 @@
 		<div class="container">
 			<ol class="breadcrumb" style="margin-bottom: 5px;">
 				<li><a href="index.html">Home</a></li>
-				<li><a href="{% url 'products:product_list' %}">All Ads</a></li>
+				<li><a href="{% url 'products:product_list' %} " id="allads">All Ads</a></li>
 				{% comment %} <li class="active"><a href="mobiles.html">Mobiles</a></li> {% endcomment %}
 				{% comment %} <li class="active">Mobile Phone</li> {% endcomment %}
 			</ol>
@@ -41,7 +41,7 @@
 					<!-- //FlexSlider -->
 					<div class="product-details">
 						<h4>Brand : <a href="#">{{product_details.Brand}}</a></h4>
-						<h4>Views : <strong></strong></h4>
+						{% comment %} <h4>Views : <strong></strong></h4> {% endcomment %}
 						{% comment %} <p><strong>Display </strong>: 1.5 inch HD LCD Touch Screen</p> {% endcomment %}
 						<p><strong>Summary</strong> {{product_details.description}}</p>
 					
@@ -66,14 +66,11 @@
 						</div>
 					</div>
 					<div class="interested text-center">
+					
 						<h4>Interested in this Ad?<h4>
 						<h5> want to buy</h5>
-						<form method="post" class="form"> 
-                            {% csrf_token %}
-                            {% buttons %}
-                            <input type="submit"  value="buy">
-                            {% endbuttons %}
-                        </form> 
+						<button id="rzp-button1">Pay with Razorpay</button>
+						<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 					</div>
 						<div class="tips">
 						<h4>Safety Tips for Buyers</h4>
@@ -94,5 +91,32 @@
 			</div>
 		</div>
 	</div>
+	<script>
+		{% comment %} int a = product_details.price*100; {% endcomment %}
+		var options = {
+			"key": "rzp_test_jEnKXexXhhgaWf", // Enter the Key ID generated from the Dashboard
+			"amount": "{{product_details.Not_for_user	}}", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+			"currency": "INR",
+			"name": "Resale",
+			"description": "Purchases",
+			"image": "https://example.com/your_logo",
+			"order_id": "{{payment.razorpay_order_id}}", //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+			"handler": function (response){
+			},
+		
+			"theme": {
+				"color": "#3399cc"
+			}
+		};
+		var rzp1 = new Razorpay(options);
+		rzp1.on('payment.failed', function (response){
+				alert(response.error.metadata.order_id);
+				alert(response.error.metadata.payment_id);
+		});
+		document.getElementById('rzp-button1').onclick = function(e){
+			rzp1.open();
+			e.preventDefault();
+		}
+		</script>
 	<!--//single-page-->
 {% endblock body%}

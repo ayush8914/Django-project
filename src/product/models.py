@@ -18,12 +18,16 @@ class Product(models.Model):
     category = models.ForeignKey('Category',on_delete=models.SET_NULL,null=True)
     Brand = models.ForeignKey('Brand',on_delete=models.SET_NULL,null=True)
     price = models.DecimalField(max_digits=7,decimal_places=2)
+    Not_for_user =  models.DecimalField(max_digits=10,decimal_places=2,null=True,blank=True)
+    email =models.EmailField(default="abc@gmail.com",max_length=25)
     image = models.ImageField(upload_to='main_product/', blank=True, null=True)
     created = models.DateTimeField(default=timezone.now)
     slug = models.SlugField(blank=True,null=True)
     
+     
     def save(self,*args, **kwargs):
        if not self.slug and self.name :
+           self.Not_for_user = self.price*100
            self.slug = slugify(self.name)
        super(Product,self).save(*args,**kwargs)
        
@@ -38,6 +42,8 @@ class Category(models.Model):
         category_name = models.CharField(max_length=50)
         image = models.ImageField(upload_to='category/',blank=True, null=True)
         slug = models.SlugField(blank=True,null=True)
+        
+      
     
         def save(self,*args, **kwargs):
            if not self.slug and self.category_name :
@@ -71,6 +77,7 @@ class ProductImages(models.Model):
         product = models.ForeignKey(Product,on_delete=models.CASCADE)
         image = models.ImageField(upload_to='products/',blank=True,null=True)
         
+        
         def __str__(self):
         #to see product name in admin site
           return self.product.name
@@ -78,3 +85,5 @@ class ProductImages(models.Model):
         class Meta:
             verbose_name = 'Product Image'
             verbose_name_plural = 'Product Images'
+            
+            

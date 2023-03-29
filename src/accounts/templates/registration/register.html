@@ -5,7 +5,7 @@
     <!--Register-->
     <div class="container py-5">
     <h1>Register</h1>
-    <form method="POST">
+    <form method="post">
         {% csrf_token %}
         {% bootstrap_form register_form %}
         {% buttons %}
