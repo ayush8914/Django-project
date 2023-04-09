@@ -6,9 +6,14 @@
 				<div class="graphs">
 					<div class="sign-in-form">
 						<div class="sign-in-form-top">
-							<h1>An email has been sent to you to reset your password</h1>
+							<h1>your order has been placed successfully.</h1>
 						</div>
-				        
+						<form method="post" action="/products/" >
+							{% csrf_token %}
+							{% buttons %}
+							<input type="submit"  value="home">
+							{% endbuttons %}	
+						</form> 
 						
 					</div>
 				</div>

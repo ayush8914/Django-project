@@ -79,7 +79,6 @@ class ProductImages(models.Model):
         product = models.ForeignKey(Product,on_delete=models.CASCADE,blank=True,null=True)
         image = models.ImageField(upload_to='products/',blank=True,null=True)
         
-        
         def __str__(self):
         #to see product name in admin site
           return self.product.name
@@ -88,4 +87,17 @@ class ProductImages(models.Model):
             verbose_name = 'Product Image'
             verbose_name_plural = 'Product Images'
             
-            
+      
+class Order(models.Model):
+        ##for product brand
+        product = models.ForeignKey(Product,on_delete=models.CASCADE,blank=True,null=True)
+        Customer = models.ForeignKey(User, on_delete=models.CASCADE,blank=True,null=True)
+        created = models.DateTimeField(default=timezone.now,null=True, blank=True)
+                       
+        def __str__(self):
+        #to see product name in admin site
+          return self.product.name +' ordered by user  ' + self.Customer.username
+      
+        class Meta:
+            verbose_name = 'Order'
+            verbose_name_plural = 'Orders'                  

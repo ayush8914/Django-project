@@ -43,7 +43,7 @@
 						<h4>Brand : <a href="#">{{product_details.Brand}}</a></h4>
 						{% comment %} <h4>Views : <strong></strong></h4> {% endcomment %}
 						{% comment %} <p><strong>Display </strong>: 1.5 inch HD LCD Touch Screen</p> {% endcomment %}
-						<p><strong>Summary</strong> {{product_details.description}}</p>
+						<p><strong>Description</strong> {{product_details.description}}</p>
 					
 					</div>
 				</div>
@@ -102,16 +102,20 @@
 			"image": "https://example.com/your_logo",
 			"order_id": "{{payment.razorpay_order_id}}", //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
 			"handler": function (response){
-			},
-		
+				// Add the following code to redirect the page on success
+                     window.location.href = "http://127.0.0.1:8000/products/success/";
+			  },
 			"theme": {
-				"color": "#3399cc"
+				"color": "#01a185"
 			}
+
 		};
 		var rzp1 = new Razorpay(options);
+
 		rzp1.on('payment.failed', function (response){
-				alert(response.error.metadata.order_id);
+			    alert('payment.failed');
 				alert(response.error.metadata.payment_id);
+
 		});
 		document.getElementById('rzp-button1').onclick = function(e){
 			rzp1.open();

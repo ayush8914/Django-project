@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect
-from .models import Product,ProductImages,Category
+from .models import Product,ProductImages,Category,Order
 from django.core.paginator import Paginator
 from django.db.models import Count
 from django.template import RequestContext
@@ -46,6 +46,7 @@ def productlist(request , category_slug=None):
 from django.conf import settings
 def productdetail(request,product_slug):
     print(product_slug)
+    
     productdetail = Product.objects.get(slug=product_slug)  
     productimages = ProductImages.objects.filter(product=productdetail)
     # price = productdetail.price
@@ -54,6 +55,7 @@ def productdetail(request,product_slug):
     client = razorpay.Client(auth = (settings.RAZORPAY_API_KEY,settings.RAZORPAY_API_SECRET_KEY))
     payment = client.order.create({'amount': 10000, 'currency':'INR','payment_capture':1})
     print(payment)
+    request.session['product_dname'] = productdetail.name    
     template = 'Product/product_detail.html'  
     context ={'product_details' : productdetail,'product_images' : productimages , 'payment':payment,'user':request.user} 
     return render(request,template,context) 
@@ -91,3 +93,11 @@ def addimages(request):
     
     context['form']= ProductImagesForm(request.POST or None, request.FILES or None,initial=initial_values)
     return render(request, template, context)
+
+
+def success(request):
+    Customer = request.user
+    product = Product.objects.get(name=request.session.get('product_dname'))
+    order = Order(product=product, Customer=Customer)
+    order.save()
+    return render(request,'Product/success.html')
