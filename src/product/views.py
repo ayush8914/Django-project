@@ -6,11 +6,13 @@ from django.template import RequestContext
 from django.db.models import Q
 import razorpay
 from .forms import ProductForm,ProductImagesForm
+from django.urls import reverse
 
 # Create your views here.
 
 def productlist(request , category_slug=None):
     category=None
+    # print(request.user)
     # to retrive all products from database
     productlist = Product.objects.all()    
     # print(productlist)
@@ -33,11 +35,10 @@ def productlist(request , category_slug=None):
     
     
     template = 'Product/product_list.html'  
-    paginator = Paginator(productlist, 2) # Show 25 contacts per page.
-    # paginate_by = 1
+    paginator = Paginator(productlist, 2) # Show 2 products per page.
     page_number = request.GET.get('page')
     productlist = paginator.get_page(page_number)
-    context ={'product_list' : productlist,'category_list': Categorylist,'category':category} 
+    context ={'product_list' : productlist,'category_list': Categorylist,'category':category,'user':request.user} 
     return render(request,template,context) 
 
 
@@ -54,29 +55,39 @@ def productdetail(request,product_slug):
     payment = client.order.create({'amount': 10000, 'currency':'INR','payment_capture':1})
     print(payment)
     template = 'Product/product_detail.html'  
-    context ={'product_details' : productdetail,'product_images' : productimages , 'payment':payment} 
+    context ={'product_details' : productdetail,'product_images' : productimages , 'payment':payment,'user':request.user} 
     return render(request,template,context) 
 
 
+
 def postanad(request):
-    context ={}
-    form = ProductForm(request.POST or None, request.FILES or None)
+    context = {}
+    initial_values = {'owner': request.user.pk} 
+    form = ProductForm(request.POST or None, request.FILES or None, initial=initial_values)
     template = 'Product/post-ad.html'
     if form.is_valid():
-        form.save()
-        return  redirect('/products/post-ad/addimages/')
-    context['form']= form
+        product = form.save(commit=False)
+        product.owner = request.user
+        request.session['product_name'] = product.name    
+        product.save() 
+        return redirect('/products/post-ad/addimages/')
+    context['form'] = form
     return render(request, template, context)
 
 
 def addimages(request):
     context ={}
-    form = ProductImagesForm(request.POST or None, request.FILES or None)
+    name =request.session.get('product_name')
+    initial_values = {'product': Product.objects.get(name=name)}
+    form = ProductImagesForm(request.POST or None, request.FILES or None,initial=initial_values)
     template = 'Product/addimages.html'
     if form.is_valid():
-        form.save()
-        # return render(request,'Product/product_list.html')
-    context['form']= form
+       productimages =  form.save()
+       productimages.product = Product.objects.get(name=name)
+       productimages.save()
+    #    ProductImagesForm(request.POST or None, request.FILES or None,initial=initial_values)
+       return redirect('/products/post-ad/addimages/')
+    #    return render(request,'Product/product_list.html')
+    
+    context['form']= ProductImagesForm(request.POST or None, request.FILES or None,initial=initial_values)
     return render(request, template, context)
-
-

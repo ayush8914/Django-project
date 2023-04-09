@@ -12,7 +12,7 @@ class Product(models.Model):
     )
     ## contains all the product info
     name = models.CharField(max_length=100)
-    owner = models.ForeignKey(User , on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, on_delete=models.CASCADE,blank=True,null=True)
     description = models.TextField(max_length=500)
     condition = models.CharField(max_length=100, choices=CONDITION_TYPE)
     category = models.ForeignKey('Category',on_delete=models.SET_NULL,null=True)
@@ -29,6 +29,7 @@ class Product(models.Model):
        if not self.slug and self.name :
            self.Not_for_user = self.price*100
            self.slug = slugify(self.name)
+           
        super(Product,self).save(*args,**kwargs)
        
              
@@ -74,7 +75,8 @@ class Brand(models.Model):
       
 class ProductImages(models.Model):
         ##for product brand
-        product = models.ForeignKey(Product,on_delete=models.CASCADE)
+        
+        product = models.ForeignKey(Product,on_delete=models.CASCADE,blank=True,null=True)
         image = models.ImageField(upload_to='products/',blank=True,null=True)
         
         
