@@ -7,9 +7,10 @@ from django.db.models import Q
 import razorpay
 from .forms import ProductForm,ProductImagesForm
 from django.urls import reverse
-
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
+@login_required
 def productlist(request , category_slug=None):
     category=None
     # print(request.user)
@@ -44,6 +45,8 @@ def productlist(request , category_slug=None):
 
 
 from django.conf import settings
+
+@login_required
 def productdetail(request,product_slug):
     print(product_slug)
     
@@ -62,6 +65,7 @@ def productdetail(request,product_slug):
 
 
 
+@login_required
 def postanad(request):
     context = {}
     initial_values = {'owner': request.user.pk} 
@@ -77,6 +81,7 @@ def postanad(request):
     return render(request, template, context)
 
 
+@login_required
 def addimages(request):
     context ={}
     name =request.session.get('product_name')
@@ -95,6 +100,7 @@ def addimages(request):
     return render(request, template, context)
 
 
+@login_required
 def success(request):
     Customer = request.user
     product = Product.objects.get(name=request.session.get('product_dname'))
